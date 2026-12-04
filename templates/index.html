@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Chapaevv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="top glass">
+  <img class="logo" src="/static/logo.png" alt="">
+  <div class="who"><img id="ava" class="ava" alt=""><span id="uname">…</span></div>
+  <div class="bal"><div id="bal" class="digits"></div><button id="plus" class="btn mini">+ Пополнить</button></div>
+</header>
+<main id="view"></main>
+<nav class="tabs glass">
+  <button data-tab="cases" class="on"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5v11H3zM3 9h18M10 13h4"/></svg>Кейсы</button>
+  <button data-tab="inv"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3"/></svg>Инвентарь</button>
+  <button data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Профиль</button>
+</nav>
+<div id="modal" class="overlay hidden"></div>
+<div id="toast"></div>
+<canvas id="cf"></canvas>
+<script src="/static/app.js"></script>
+</body>
+</html>
