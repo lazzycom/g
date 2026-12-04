@@ -26,10 +26,22 @@ function renderBalance() {
   [...t].forEach((ch, i) => { if (/\d/.test(ch)) el.children[i].firstChild.style.transform = `translateY(${-ch * 10}%)`; });
 }
 
-const DEFF_SVG = `<svg class="ico" viewBox="0 0 48 48"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs><polygon points="24,3 30,17 45,18 34,28 37,43 24,35 11,43 14,28 3,18 18,17" fill="url(#gg)" stroke="#fff6" stroke-width="1"/><circle cx="24" cy="24" r="8" fill="#000a"/><text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe27a" font-family="Rubik">Д</text></svg>`;
+const STC = { st_s: '#cfd8e6', st_g: '#ffc23d', st_p: '#7de7ff', st_m: '#ff3d5a' };
+const TIER = { free: '#ffc23d', chapaevv: '#3da5ff', starter: '#4ea1ff', gold: '#ffc23d', royal: '#a45cff', mythic: '#ff3d5a' };
+const chestSvg = (c, s = 88) => `<svg class="chest" width="${s}" height="${s}" viewBox="0 0 96 96"><defs><linearGradient id="g${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#0a1026"/></linearGradient></defs><ellipse cx="48" cy="87" rx="34" ry="5" fill="${c}" opacity=".35"/><path d="M14 44h68v36a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="url(#g${c.slice(1)})" stroke="${c}" stroke-width="2"/><path d="M28 44v38M68 44v38" stroke="${c}" stroke-width="3" opacity=".55"/><path d="M12 44V32a14 14 0 0 1 14-14h44a14 14 0 0 1 14 14v12z" fill="#0c1430" stroke="${c}" stroke-width="2.5"/><path d="M22 27h52" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"/><rect x="12" y="40" width="72" height="8" fill="${c}"/><rect x="40" y="37" width="16" height="19" rx="3" fill="#fff" stroke="${c}" stroke-width="2"/><circle cx="48" cy="46" r="2.6" fill="#0a1026"/></svg>`;
+const DEFF_SVG = `<svg class="ico" viewBox="0 0 48 48"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff3d5a"/></linearGradient></defs><polygon points="24,3 30,17 45,18 34,28 37,43 24,35 11,43 14,28 3,18 18,17" fill="url(#gg)" stroke="#fff6" stroke-width="1"/><circle cx="24" cy="24" r="8" fill="#000a"/><text x="24" y="28" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe27a" font-family="Unbounded">Д</text></svg>`;
 const isDeff = p => p.key.startsWith('deff');
-const icon = p => isDeff(p) ? DEFF_SVG : `<div class="e">${p.emoji}</div>`;
-const pcard = (p, extra = '') => `<div class="pc r-${p.rarity} ${isDeff(p) ? 'deff' : ''}">${extra}${icon(p)}<span>${esc(p.name)}</span><em>${p.kind === 'none' ? '' : money(p.value)}</em></div>`;
+const svg = (b, st) => `<svg class="ico" viewBox="0 0 48 48"${st ? ` style="color:${st}"` : ''}>${b}</svg>`;
+function icon(p) {
+  if (isDeff(p)) return '<img class="ico pimg" src="/static/img/gcoin.png" alt="">';
+  if (['dice', 'pawn', 'chips', 'crown'].includes(p.key)) return `<img class="ico pimg" src="/static/img/${p.key}.png" alt="">`;
+  if (p.kind === 'none') return svg('<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="20" r="2" fill="currentColor"/><circle cx="30" cy="20" r="2" fill="currentColor"/><path d="M16 33q8-9 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>');
+  if (p.key in STC) return svg('<path d="M15 3l9 16 9-16" fill="none" stroke="currentColor" stroke-width="4" opacity=".6"/><circle cx="24" cy="30" r="13" fill="currentColor"/><circle cx="24" cy="30" r="8.5" fill="none" stroke="#0a1026" stroke-width="2.5" opacity=".5"/><path d="M24 24l2 4 4 .5-3 3 .8 4.3-3.8-2-3.8 2 .8-4.3-3-3 4-.5z" fill="#0a1026" opacity=".7"/>', STC[p.key]);
+  if (p.key === 'bonus') return svg('<path d="M24 4l17 10v20L24 44 7 34V14z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="3"/><text x="24" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="Unbounded">x2</text>');
+  return svg('<rect x="3" y="12" width="42" height="24" rx="4" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="7" fill="currentColor"/><text x="24" y="28" text-anchor="middle" font-size="10" font-weight="800" fill="#07101f" font-family="Unbounded">$</text><circle cx="9" cy="24" r="2" fill="currentColor"/><circle cx="39" cy="24" r="2" fill="currentColor"/>');
+}
+const pcard = (p, extra = '') => `<div class="pc r-${p.rarity} ${isDeff(p) ? 'deff' : ''}">${extra}${icon(p)}<span>${esc(p.name)}</span><em>${p.kind === 'none' ? '&nbsp;' : money(p.value)}</em></div>`;
+function flash(p) { const f = document.createElement('div'); f.className = 'flash'; f.style.setProperty('--rc', `var(--rc-${p.rarity})`); document.body.appendChild(f); setTimeout(() => f.remove(), 900); }
 const fmtT = s => [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
 
 /* ---------- Модальные окна ---------- */
@@ -81,10 +93,9 @@ function render() {
   const v = $('#view');
   if (S.tab === 'cases') {
     const free = S.cases.find(c => c.id === 'free'), paid = S.cases.filter(c => c.id !== 'free');
-    v.innerHTML = `<div class="hero glass"><img src="/static/logo.png" alt=""><div><h1>Chapaevv</h1><p>Открывай кейсы, лови «Дефф от Чапаева» и забирай призы.</p></div></div>
-      <div class="free"><div class="em">${free.emoji}</div><div class="info"><b>Бесплатный кейс</b><small id="freeS"></small><button class="btn gold" id="freeB"></button></div></div>
-      <h2>Платные кейсы</h2><div class="grid">${paid.map(c => `<button class="case glass" data-c="${c.id}"><span class="em">${c.emoji}</span><b>${esc(c.name)}</b><span>${money(c.price)}</span></button>`).join('')}</div>`;
-    v.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openCase(b.dataset.c));
+    v.innerHTML = `<div class="fr"><div class="rays"></div><img src="/static/logo.png" alt=""><div class="fc"><h1>Бесплатный<br>кейс</h1><small id="freeS"></small><button class="btn gold" id="freeB"></button></div></div>
+      <h2>Платные кейсы</h2><div class="list">${paid.map(c => { const mx = Math.max(...c.prizes.map(p => p.value)); const fe = c.id === 'chapaevv'; return `<button class="cs${fe ? ' feat' : ''}" data-c="${c.id}" style="--t:${TIER[c.id]}">${fe ? '<img class="cart" src="/static/logo.png" alt="">' : chestSvg(TIER[c.id], 84)}<div class="ci">${fe ? '<em class="tag">Фирменный</em>' : ''}<b>${esc(c.name)}</b><small>Дроп до ${money(mx)}</small></div><span class="price">${money(c.price)}</span></button>`; }).join('')}</div>`;
+    v.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { H?.selectionChanged(); openCase(b.dataset.c); });
     $('#freeB').onclick = () => openCase('free'); tickFree();
   } else if (S.tab === 'inv') {
     v.innerHTML = `<h2>Инвентарь</h2><div id="invL" class="list"><div class="empty">Загрузка…</div></div>`; loadInv();
@@ -119,7 +130,7 @@ const STEP = 118, N = 56, WIN = 48;
 function openCase(id) {
   const c = S.cases.find(x => x.id === id), isFree = id === 'free';
   const m = modal(`<h3>${esc(c.name)}<button class="x" id="cl">✕</button></h3>
-    <div class="win"><div class="ptr"></div><div class="track" id="trk"></div></div>
+    <div class="stage">${id === 'chapaevv' ? '<img class="cart big" src="/static/logo.png" alt="">' : chestSvg(TIER[id], 96)}</div><div class="win"><div class="ptr"></div><div class="track" id="trk"></div></div>
     <div class="drops">${c.prizes.map(p => pcard(p, `<i>${p.chance}%</i>`)).join('')}</div>
     <button class="btn full ${isFree ? 'gold' : ''}" id="go"></button>`);
   const go = m.querySelector('#go'), trk = m.querySelector('#trk');
@@ -128,7 +139,7 @@ function openCase(id) {
   trk.innerHTML = Array.from({ length: 14 }, () => pcard(c.prizes[Math.floor(Math.random() * c.prizes.length)])).join('');
   m.querySelector('#cl').onclick = closeModal;
   go.onclick = async () => {
-    if (S.busy) return; S.busy = true; go.disabled = true; H?.impactOccurred('medium');
+    if (S.busy) return; S.busy = true; go.disabled = true; H?.impactOccurred('medium'); m.querySelector('.stage').firstElementChild.classList.add('shake');
     let d;
     try { d = await api('open', { case_id: id }); }
     catch (e) { S.busy = false; go.disabled = false; toast(e.message); if (/Недостаточно/.test(e.message)) { closeModal(); openTopup(); } return; }
@@ -147,16 +158,18 @@ function openCase(id) {
     };
     requestAnimationFrame(loop);
     setTimeout(() => {
-      running = false; S.busy = false;
+      running = false; m.querySelector('.stage').firstElementChild.classList.remove('shake');
+      trk.classList.add('done'); trk.children[WIN].classList.add('hit');
       H?.notificationOccurred(d.prize.kind === 'none' ? 'warning' : 'success');
-      setState(d); showResult(d);
+      setState(d);
+      setTimeout(() => { S.busy = false; showResult(d); }, 1100);
     }, 6400);
   };
 }
 
 function showResult(d) {
   const p = d.prize, lose = p.kind === 'none';
-  const m = modal(`<div class="res ${lose ? 'lose' : ''}">
+  const m = modal(`<div class="res ${lose ? 'lose' : ''}" style="--rc:var(--rc-${p.rarity})"><div class="rays"></div>
     <h3 style="justify-content:center">${lose ? 'В другой раз повезёт' : isDeff(p) ? 'Эпичный выигрыш!' : 'Вы выиграли'}</h3>
     ${pcard(p)}
     <p style="color:var(--mute);margin-bottom:16px">${lose ? 'Бесплатный кейс пуст. Новая попытка через 24 часа.' : p.kind === 'cash' ? `${money(p.value)} зачислено на баланс` : 'Предмет добавлен в инвентарь'}</p>
@@ -164,7 +177,7 @@ function showResult(d) {
   m.querySelector('#ok').onclick = () => { closeModal(); render(); };
   const sell = m.querySelector('#sell');
   if (sell) sell.onclick = async () => { sell.disabled = true; try { setState(await api('sell', { inv_id: d.inv_id })); H?.notificationOccurred('success'); closeModal(); render(); } catch (e) { toast(e.message); sell.disabled = false; } };
-  if (isDeff(p)) confetti(); else if (p.rarity === 'epic' || p.kind === 'cash' && p.value >= 20000) confetti(60);
+  flash(p); if (isDeff(p)) confetti(); else if (p.rarity === 'epic' || p.kind === 'cash' && p.value >= 20000) confetti(60);
 }
 
 /* ---------- Конфетти ---------- */
