@@ -48,6 +48,16 @@ PRIZES = {
     "st_g":  dict(name="Золотой статус", emoji="🥇", kind="item", value=12000, rarity="epic"),
     "st_p":  dict(name="Платиновый статус", emoji="💎", kind="item", value=32000, rarity="epic"),
     "bonus": dict(name="Бонус x2", emoji="🎁", kind="item", value=2000, rarity="rare"),
+    "dice":  dict(name="Кубик удачи", emoji="🎲", kind="item", value=1500, rarity="common"),
+    "pawn":  dict(name="Синяя пешка", emoji="♟", kind="item", value=4000, rarity="rare"),
+    "chips": dict(name="Стопка фишек", emoji="🪙", kind="item", value=8000, rarity="rare"),
+    "crown": dict(name="Корона Chapaevv", emoji="👑", kind="item", value=18000, rarity="epic"),
+    "deff_c": dict(name="Дефф от Чапаева", emoji="⭐", kind="item", value=40000, rarity="legendary"),
+    "c150":  dict(name="$150", emoji="💵", kind="cash", value=15000, rarity="common"),
+    "c350":  dict(name="$350", emoji="💰", kind="cash", value=35000, rarity="rare"),
+    "c800":  dict(name="$800", emoji="🤑", kind="cash", value=80000, rarity="epic"),
+    "st_m":  dict(name="Мифический статус", emoji="🔥", kind="item", value=70000, rarity="epic"),
+    "deff_m": dict(name="Дефф от Чапаева", emoji="⭐", kind="item", value=180000, rarity="legendary"),
 }
 
 CASES = {
@@ -55,10 +65,14 @@ CASES = {
                  drops=[("deff", 30), ("none", 70)]),
     "starter": dict(name="Starter", price=2500, emoji="📦",
                     drops=[("c5", 40), ("c15", 30), ("st_s", 20), ("c60", 8), ("deff", 2)]),
+    "chapaevv": dict(name="Chapaevv", price=7500, emoji="🎲",
+                     drops=[("dice", 40), ("pawn", 28), ("chips", 18), ("crown", 10), ("deff_c", 4)]),
     "gold": dict(name="Gold", price=10000, emoji="🧰",
                  drops=[("c25", 42), ("c70", 28), ("st_g", 18), ("c220", 8), ("deff_p", 4)]),
     "royal": dict(name="Royal", price=25000, emoji="👑",
                   drops=[("c80", 40), ("c200", 28), ("st_p", 17), ("c500", 9), ("deff_vip", 6)]),
+    "mythic": dict(name="Mythic", price=50000, emoji="🔥",
+                   drops=[("c150", 40), ("c350", 30), ("st_m", 16), ("c800", 10), ("deff_m", 4)]),
 }
 
 
